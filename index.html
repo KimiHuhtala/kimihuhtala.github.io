@@ -1,69 +1,383 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kimi Huhtala - ICT Engineer, Software Development">
-  <meta name="author" content="Kimi Huhtala">
-  <title>Kimi Huhtala</title>
-  <link href="style.css" rel="stylesheet">
-  <link href="company-styles.css" rel="stylesheet">
-  <!-- Google Fonts Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimi Huhtala: founder and CEO of FHATAL, software developer</title>
+<meta name="description" content="Kimi Huhtala is the founder and CEO of FHATAL, a Finnish software house, and a software developer open to new roles.">
+<meta property="og:title" content="Kimi Huhtala: founder and CEO of FHATAL, software developer">
+<meta property="og:description" content="Founder and CEO of FHATAL and software developer from Vantaa, Finland. Open to new roles.">
+<meta property="og:image" content="https://kimihuhtala.com/img/share.jpg">
+<meta property="og:url" content="https://kimihuhtala.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kimihuhtala.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0c; --ink: #f1eee8; --mute: #8f8b84; --line: rgba(241,238,232,.12);
+  --paper: #f1eee8; --paper-ink: #0b0b0c; --paper-mute: #5f5b55; --paper-line: rgba(11,11,12,.12);
+  --acc: #ff5a1f; --acc-ink: #0b0b0c;
+  --pad: clamp(20px, 4vw, 64px);
+  --max: 1440px;
+  --ease: cubic-bezier(.2,.7,.1,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Archivo", system-ui, sans-serif; font-stretch: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--acc); color: var(--acc-ink); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--acc); color: var(--acc-ink); padding: 8px 14px; border-radius: 6px; }
+.skip:focus { left: 8px; }
+
+/* grain over everything, static */
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: var(--pad); }
+.label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 500; }
+.display { font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; line-height: .86; text-transform: uppercase; margin: 0; }
+.acc { color: var(--acc); }
+
+/* ---------- nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; mix-blend-mode: difference; color: #fff; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.nav__logo svg { height: 42px; width: auto; display: block; }
+.nav__links { display: flex; gap: 28px; }
+.nav__links a { text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: .02em; position: relative; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__cta { white-space: nowrap; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid currentColor; border-radius: 100px; padding: 10px 18px; transition: background .25s, color .25s; }
+.nav__cta:hover { background: #fff; color: #000; }
+.nav__right { display: flex; align-items: center; gap: 20px; }
+.nav__cv { text-decoration: none; font-size: 14px; font-weight: 600; }
+.nav__cv:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .nav__links { display: none; } }
+
+/* ---------- hero */
+.hero { position: relative; height: 100svh; min-height: 660px; overflow: hidden; isolation: isolate; }
+.hero__kimi, .hero__huhtala { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; will-change: transform; }
+.hero__kimi { top: calc(92px + 9svh); z-index: 0; font-size: 27vw; color: var(--ink); }
+.hero__huhtala { bottom: 4svh; z-index: 2; font-size: 15.6vw; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero__figure { position: absolute; z-index: 1; left: 50%; bottom: 0; height: min(86svh, 940px); width: auto; max-width: none; transform: translateX(-50%); will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); }
+.hero__glow { position: absolute; z-index: 0; left: 50%; bottom: -20svh; width: 70vw; height: 70svh; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,90,31,.35), transparent); filter: blur(10px); pointer-events: none; }
+.hero__meta { position: absolute; z-index: 3; inset: 92px var(--pad) auto var(--pad); display: flex; justify-content: space-between; gap: 24px; max-width: calc(var(--max) - 2 * var(--pad)); margin: 0 auto; }
+.hero__meta p { margin: 0; font-size: 13px; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; }
+.hero__meta b { display: block; font-weight: 700; color: var(--ink); }
+.hero__meta span { color: var(--mute); }
+.hero__foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(4svh + 15.6vw * .86 + 24px); }
+.hero__foot .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hero__lead { max-width: 23ch; margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.hero__lead i { font-style: normal; color: var(--acc); }
+.open { display: grid; gap: 6px; justify-items: end; text-align: right; color: var(--ink); text-decoration: none; }
+.open__k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.open__v { position: relative; font-size: clamp(20px, 1.9vw, 28px); font-weight: 600; letter-spacing: -.01em; line-height: 1.1; padding-bottom: 6px; }
+.open__v::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--acc); transform-origin: right; transition: transform .5s var(--ease); }
+.open__v span { display: inline-block; color: var(--acc); transition: transform .4s var(--ease); }
+.open:hover .open__v::after { transform: scaleX(.35); }
+.open:hover .open__v span { transform: translateX(6px); }
+@media (max-width: 760px) {
+  /* phone: one name block at the top, the figure rising behind its second line, the words at the foot */
+  .hero__kimi { top: 128px; font-size: 25.5vw; }
+  .hero__huhtala { top: calc(128px + 25.5vw * .86 + 8px); bottom: auto; font-size: 14.4vw; -webkit-text-stroke-width: 1.5px; }
+  .hero__figure { height: min(70svh, 620px); }
+  .hero__glow { bottom: -10svh; width: 120vw; height: 60svh; }
+  .hero__meta { inset-block-start: 80px; }
+  .hero__meta p { font-size: 11px; }
+  .hero__foot { bottom: max(24px, 3svh); }
+  .hero__foot .wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .open { justify-items: start; text-align: left; }
+  .open__v { font-size: 18px; text-shadow: 0 2px 16px var(--bg); }
+  .hero__lead { font-size: 20px; text-shadow: 0 2px 16px var(--bg); }
+}
+
+/* ---------- numbers */
+.work { padding: clamp(96px, 14vh, 160px) 0; }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); padding: clamp(32px, 4vw, 48px) 0; border-bottom: 1px solid var(--line); }
+.job__when { display: block; margin-bottom: 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); font-variant-numeric: tabular-nums; }
+.job--now .job__when { color: var(--acc); }
+.job h3 { margin: 0; font-weight: 800; font-stretch: 112%; font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -.025em; text-transform: uppercase; }
+.job__role { margin: 12px 0 0; color: var(--mute); font-size: 17px; }
+.job__badge { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; text-decoration: none; }
+.job__badge img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; transform: rotate(-4deg); box-shadow: 0 16px 32px -14px rgba(0,0,0,.9); transition: transform .5s var(--ease); }
+.job__badge:hover img { transform: rotate(0) scale(1.08); }
+.job__badge span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); line-height: 1.5; }
+.job__badge small { display: block; color: var(--mute); letter-spacing: .06em; }
+.job__did { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: start; font-size: 17px; line-height: 1.5; color: rgba(241,238,232,.85); }
+.job__did li { position: relative; padding-left: 26px; }
+.job__did li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1.5px; background: var(--acc); }
+.facts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
+.facts h3 { margin: 0 0 16px; }
+.facts dl { margin: 0; border-top: 1px solid var(--line); }
+.facts dl div { display: grid; grid-template-columns: 5em 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 13px; letter-spacing: .06em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; }
+.facts dd b { font-weight: 700; }
+.facts dd span { display: block; color: var(--mute); font-size: 15px; }
+.facts .facts__tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.facts--langs dl div { grid-template-columns: 1fr auto; }
+.facts--langs dt { color: var(--ink); font-size: 17px; letter-spacing: 0; }
+@media (max-width: 900px) { .job, .facts { grid-template-columns: 1fr; } .job__did { font-size: 16px; } }
+@media (max-width: 640px) { #work-h { font-size: 12vw; } .facts dl div { grid-template-columns: 3.5em 1fr; gap: 4px 12px; } .facts .facts__tag { grid-column: 2; } .facts--langs dl div { grid-template-columns: 1fr auto; } .facts--langs .facts__tag { grid-column: auto; } }
+
+/* ---------- section heads */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(40px, 6vw, 80px); }
+.head h2 { font-size: clamp(52px, 8.4vw, 136px); }
+.head p { max-width: 34ch; margin: 0; color: var(--mute); }
+@media (max-width: 760px) { .head { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- products: horizontal */
+.products { background: var(--paper); color: var(--paper-ink); position: relative; z-index: 2; border-radius: 28px 28px 0 0; padding-top: clamp(96px, 14vh, 160px); padding-bottom: clamp(96px, 14vh, 160px); }
+.products .label, .products .head p { color: var(--paper-mute); }
+.products__pin { overflow: hidden; }
+.products__track { display: flex; gap: 24px; padding-inline: var(--pad); width: max-content; will-change: transform; }
+.prod { width: min(560px, 78vw); flex: none; text-decoration: none; color: inherit; }
+.prod__shot { position: relative; aspect-ratio: 1200 / 560; border-radius: 18px; overflow: hidden; background: #ddd; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.prod__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s var(--ease); }
+.prod:hover .prod__shot img { transform: scale(1.04); }
+.prod__shot b { position: absolute; left: 16px; top: 16px; background: var(--paper-ink); color: var(--paper); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 100px; letter-spacing: .04em; }
+.prod__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.prod h3 { margin: 0; font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
+.prod__url { font-size: 14px; color: var(--paper-mute); white-space: nowrap; }
+.prod { display: flex; flex-direction: column; }
+.prod__lead { margin: 12px 0 6px; font-size: 17px; font-weight: 600; }
+.prod__desc { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--paper-mute); max-width: 46ch; }
+.prod__tags { margin-top: auto; }
+.prod__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.prod__tags span { font-size: 12px; font-weight: 600; border: 1px solid var(--paper-line); border-radius: 100px; padding: 5px 10px; }
+.prod--end { width: min(420px, 70vw); display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 40px; border-radius: 18px; background: var(--acc); color: var(--acc-ink); aspect-ratio: auto; }
+.prod--end strong { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(30px, 3vw, 44px); line-height: .9; letter-spacing: -.03em; }
+html.static .products__track, .products--stack .products__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; width: auto; max-width: var(--max); margin: 0 auto; transform: none !important; }
+html.static .prod, .products--stack .prod { width: auto; }
+html.static .prod--end, .products--stack .prod--end { width: auto; min-height: 100%; }
+@media (max-width: 1100px) { html.static .products__track, .products--stack .products__track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .products__track, html.static .products__track { display: flex; flex-direction: column; width: auto; gap: 48px; } .prod, .prod--end { width: 100%; } .prod__row { flex-wrap: wrap; } .prod h3 { font-size: 28px; } }
+
+/* ---------- leadership */
+.lead { padding: clamp(110px, 16vh, 180px) 0; }
+.principle { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 32px; align-items: baseline; padding: 36px 0; border-top: 1px solid var(--line); }
+.principle:last-child { border-bottom: 1px solid var(--line); }
+.principle b { font-weight: 900; font-stretch: 125%; font-size: 22px; color: var(--acc); }
+.principle h3 { margin: 0; font-weight: 800; font-stretch: 112%; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; letter-spacing: -.025em; text-transform: uppercase; transition: transform .45s var(--ease), color .3s; }
+.principle:hover h3 { transform: translateX(14px); color: var(--acc); }
+.principle p { margin: 0; color: var(--mute); max-width: 42ch; font-size: 18px; }
+@media (max-width: 760px) { .principle { grid-template-columns: 1fr; gap: 12px; } }
+
+/* ---------- marquee */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 28px 0; }
+.marquee__row { display: flex; gap: 48px; width: max-content; animation: slide 40s linear infinite; }
+.marquee__row span { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(40px, 6vw, 92px); letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.marquee__row span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.marquee__row span.dot { color: var(--acc); -webkit-text-stroke: 0; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__row { animation: none; width: auto; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding-inline: var(--pad); } .marquee__row span { font-size: clamp(28px, 4vw, 56px); } .marquee__row span:nth-child(n+21), .marquee__row span:nth-child(20) { display: none; } }
+
+/* ---------- contact */
+.contact { position: relative; padding: clamp(110px, 16vh, 180px) 0 40px; overflow: hidden; }
+.contact h2 { font-size: clamp(72px, 15vw, 240px); }
+.contact h2 .sig { display: block; color: var(--acc); font-size: clamp(36px, 10.5vw, 160px); line-height: .95; margin-top: .06em; }
+.contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 56px; }
+.bigbtn { display: inline-flex; align-items: center; gap: 14px; background: var(--acc); color: var(--acc-ink); text-decoration: none; font-weight: 800; font-size: clamp(18px, 1.8vw, 24px); padding: 22px 32px; border-radius: 100px; transition: transform .3s var(--ease), box-shadow .3s; }
+.bigbtn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px rgba(255,90,31,.6); }
+.bigbtn svg { width: 22px; height: 22px; transition: transform .3s var(--ease); }
+.bigbtn:hover svg { transform: translateX(4px); }
+.ghostbtn { display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; padding: 21px 30px; border-radius: 100px; border: 1px solid var(--line); transition: border-color .25s; }
+.ghostbtn:hover { border-color: var(--ink); }
+.foot { margin-top: clamp(80px, 12vh, 140px); display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
+.foot a { text-decoration: none; }
+@media (max-width: 760px) { .foot { flex-direction: column; } .bigbtn, .ghostbtn { width: 100%; justify-content: center; } }
+
+/* ---------- reveal (only when motion runs) */
+html.motion .rv { opacity: 0; transform: translateY(40px); }
+</style>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="container">
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__logo" href="#top" aria-label="Kimi Huhtala, to the top">
+      <svg viewBox="0 0 132 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="3.4" d="M17 80 C23 58 29 34 36 5"/><path stroke-width="2.9" d="M47 12 C38 28 26 44 15 56 C8 64 8 72 15 71 C22 70 27 60 33 57 C39 54 44 62 50 69"/><path stroke-width="3.4" d="M53 79 C59 56 65 32 72 4"/><path stroke-width="2.7" d="M66 81 C68 62 73 40 80 10 C82 3 86 7 84 15 C80 34 75 58 73 71"/><path stroke-width="2.3" d="M42 62 C60 47 86 30 121 14"/><circle cx="126" cy="22" r="2.3" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work">Experience</a><a href="#products">Projects</a><a href="#values">Values</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__right"><a class="nav__cv" href="KimiHuhtala_CV.pdf">CV</a><a class="nav__cta" href="mailto:kimi.huhtala@icloud.com">Email Me</a></div>
+  </div>
+</header>
 
-    <main class="hero-text">
-      <h1>
-        Kimi Huhtala
-        <span>ICT Engineer &middot; Software Development</span>
-      </h1>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <h1 id="hero-h" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Kimi Huhtala, founder and CEO of FHATAL and software developer</h1>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <p class="display hero__kimi" aria-hidden="true">Kimi</p>
+    <!-- slot: the 360-degree turn replaces this cut-out -->
+    <img class="hero__figure" src="img/kimi-cutout.png" srcset="img/kimi-cutout-520.png 520w, img/kimi-cutout.png 900w" sizes="(max-width: 760px) 70vw, 900px" alt="Kimi Huhtala in a dark hoodie, arms crossed" width="900" height="900" fetchpriority="high">
+    <p class="display hero__huhtala" aria-hidden="true">Huhtala</p>
+    <div class="hero__meta">
+      <p><b>Founder &amp; CEO</b><span>FHATAL, software house</span></p>
+      <p><b>Vantaa</b><span>Finland</span></p>
+    </div>
+    <div class="hero__foot"><div class="wrap">
+      <p class="hero__lead">Can't find the right tool? <i style="white-space:nowrap">I build it.</i></p>
+      <a class="open" href="mailto:kimi.huhtala@icloud.com"><span class="open__k">Looking for my next team</span><span class="open__v">Let's talk <span aria-hidden="true">&rarr;</span></span></a>
+    </div></div>
+  </section>
 
-      <p class="lead">
-        I'm a 24-year-old ICT Engineer focused on software development, automation, and IT support. I enjoy
-        problem-solving, learning new technologies, and building efficient, user-friendly digital solutions.
-        <span class="text-highlight">Currently open to new opportunities!</span>
-      </p>
-
-      <div class="cta-group">
-        <a href="mailto:kimi.huhtala@icloud.com" class="contact-button">Get in Touch</a>
-        <a href="KimiHuhtala_CV.pdf" target="_blank" class="contact-button outline">View CV</a>
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" id="work-h">Experience</h2>
+        <p>ICT engineer, 25. Software development, automation and IT support, and tools that make people's work lighter.</p>
       </div>
-
-      <div class="skills-section">
-        <div class="skills-title">Skills</div>
-        <div class="skills-list">
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">SQL, XML, JSON</span>
-          <span class="skill-tag">Web Development</span>
-          <span class="skill-tag">Git, SVN, GitHub</span>
-          <span class="skill-tag">AI Workflows &middot; Claude, OpenAI, Antigravity</span>
+      <ol class="jobs">
+        <li class="job job--now rv">
+          <div><span class="job__when">Now</span><h3>FHATAL</h3><p class="job__role">Founder &amp; CEO, software house</p></div>
+          <ul class="job__did"><li>Company sites, web apps and custom systems for small and mid-sized companies</li><li>Maintenance, hosting, upgrades and integrations after launch</li><li>Five products of our own that we build and still run, from an ERP to a golf app</li></ul>
+        </li>
+        <li class="job rv">
+          <div><span class="job__when">2025 to 2026</span><h3>DHL Supply Chain</h3><p class="job__role">Software developer, part-time projects</p>
+            <div class="job__badge"><img src="img/dhl-award-600.jpg" alt="DHL certificate: employee of the month, May 2026" width="600" height="600" loading="lazy"><span>Employee of the month<small>May 2026</small></span></div></div>
+          <ul class="job__did"><li>Python tool that processes Safety Data Sheets and inventory reports automatically</li><li>Automated hazard-code extraction and data standardisation</li><li>Shelving application that removed a manual step from the warehouse</li></ul>
+        </li>
+        <li class="job rv">
+          <div><span class="job__when">2022 to 2023</span><h3>Euroclear Finland</h3><p class="job__role">IT service desk specialist, part-time</p></div>
+          <ul class="job__did"><li>User access management</li><li>Onsite and remote IT support, tracked in a ticketing system</li><li>Helped maintain production systems</li></ul>
+        </li>
+      </ol>
+      <div class="facts">
+        <div class="rv">
+          <h3 class="label">Education</h3>
+          <dl>
+            <div><dt>2025</dt><dd><b>Metropolia UAS</b><span>ICT engineer, software development</span></dd><span class="facts__tag">Bachelor's</span></div>
+            <div><dt>2019</dt><dd><b>Helsinki Business College</b><span>Business IT, web development</span></dd><span></span></div>
+          </dl>
+        </div>
+        <div class="facts--langs rv">
+          <h3 class="label">Languages</h3>
+          <dl>
+            <div><dt>Finnish</dt><dd class="facts__tag">Native</dd></div>
+            <div><dt>English</dt><dd class="facts__tag">Fluent</dd></div>
+            <div><dt>Swedish</dt><dd class="facts__tag">Basic</dd></div>
+          </dl>
         </div>
       </div>
-
-      <div class="meta-line">
-        Founder @ <a href="https://fhatal.com" target="_blank" class="secondary-link">FHATAL</a>
-      </div>
-    </main>
-
-    <div class="image-wrapper">
-      <img src="profile-new.png" alt="Kimi Huhtala" class="profile-image">
     </div>
+  </section>
 
+  <section class="products" id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" id="products-h">Projects</h2>
+        <p>Projects I've worked on with FHATAL. Each one is live: open it and try it.</p>
+      </div>
+    </div>
+    <div class="products__pin">
+      <div class="products__track">
+        <a class="prod" href="https://fhatalerp.com"><div class="prod__shot"><img src="img/fhatrix.jpg" alt="Fhatrix ERP dashboard" width="1200" height="560" loading="lazy"><b>01</b></div>
+          <div class="prod__row"><h3>Fhatrix</h3><span class="prod__url">fhatalerp.com</span></div><p class="prod__lead">ERP built for industrial companies.</p><p class="prod__desc">CRM, HR, inventory and finance in one system, with real-time stock across locations and automatic reordering.</p><div class="prod__tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div></a>
+        <a class="prod" href="https://dossentia.com"><div class="prod__shot"><img src="img/dossentia.jpg" alt="Dossentia compliance platform" width="1200" height="560" loading="lazy"><b>02</b></div>
+          <div class="prod__row"><h3>Dossentia</h3><span class="prod__url">dossentia.com</span></div><p class="prod__lead">The compliance platform built for the EU AI Act.</p><p class="prod__desc">Inventory your AI systems, generate the Annex IV technical documentation and register with the EU database, all in one place.</p><div class="prod__tags"><span>Next.js</span><span>AI</span><span>Compliance</span></div></a>
+        <a class="prod" href="https://scorch.golf"><div class="prod__shot"><img src="img/scorch.jpg" alt="Scorch Golf sign-in screen" width="1200" height="560" loading="lazy"><b>03</b></div>
+          <div class="prod__row"><h3>Scorch Golf</h3><span class="prod__url">scorch.golf</span></div><p class="prod__lead">Free golf scorecard for your phone.</p><p class="prod__desc">Par data for 142 Finnish courses and it works with no signal. On the web, Google Play and the App Store.</p><div class="prod__tags"><span>React</span><span>Supabase</span><span>PWA</span></div></a>
+        <a class="prod" href="https://wattrix.app"><div class="prod__shot"><img src="img/wattrix.jpg" alt="Wattrix energy calculator" width="1200" height="560" loading="lazy"><b>04</b></div>
+          <div class="prod__row"><h3>Wattrix</h3><span class="prod__url">wattrix.app</span></div><p class="prod__lead">See and cut your energy use.</p><p class="prod__desc">An EV calculator: trip planning, charging time, real range in today's weather and EV against fuel costs. Runs in the browser, no sign-up.</p><div class="prod__tags"><span>React</span><span>Data viz</span><span>Web</span></div></a>
+        <a class="prod" href="https://fhatalx.com"><div class="prod__shot"><img src="img/fhatalx.jpg" alt="FHATALX crypto analytics" width="1200" height="560" loading="lazy"><b>05</b></div>
+          <div class="prod__row"><h3>FHATALX</h3><span class="prod__url">fhatalx.com</span></div><p class="prod__lead">Live crypto market data.</p><p class="prod__desc">Market snapshots, trending coins, news and rule-based watchlists, pulled from six live data feeds.</p><div class="prod__tags"><span>TypeScript</span><span>Next.js</span><span>APIs</span></div></a>
+        <a class="prod prod--end" href="https://fhatal.com"><span class="label" style="color:inherit;opacity:.7">And the company itself</span><strong>fhatal.com</strong><span>Websites and software for small and mid-sized companies. &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lead" id="values" aria-labelledby="lead-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" id="lead-h">My<br>values</h2>
+        <p>What I hold myself to, in my own company and in anyone else's.</p>
+      </div>
+      <div class="principle rv"><b>01</b><h3>Under&#8209;promise, over&#8209;deliver</h3><p>I'd rather say a little less and hand over a little more. A deadline I set is a deadline I meet.</p></div>
+      <div class="principle rv"><b>02</b><h3>Trust is a one&#8209;way street</h3><p>It's built slowly and lost in one go, so I keep my word on the small things too.</p></div>
+      <div class="principle rv"><b>03</b><h3>Own the mistakes</h3><p>When I'm wrong, I say it first, fix it and learn from it. Getting it right matters more than being right.</p></div>
+    </div>
+  </section>
+
+  <div class="marquee" role="img" aria-label="Stack: Python, React, Next.js, TypeScript, Node.js, PostgreSQL, Supabase, Docker, Claude, OpenAI">
+    <div class="marquee__row" aria-hidden="true">
+      <span>Python</span><span class="dot">&bull;</span><span>React</span><span class="dot">&bull;</span><span>Next.js</span><span class="dot">&bull;</span><span>TypeScript</span><span class="dot">&bull;</span><span>Node.js</span><span class="dot">&bull;</span><span>PostgreSQL</span><span class="dot">&bull;</span><span>Supabase</span><span class="dot">&bull;</span><span>Docker</span><span class="dot">&bull;</span><span>Claude</span><span class="dot">&bull;</span><span>OpenAI</span><span class="dot">&bull;</span>
+      <span>Python</span><span class="dot">&bull;</span><span>React</span><span class="dot">&bull;</span><span>Next.js</span><span class="dot">&bull;</span><span>TypeScript</span><span class="dot">&bull;</span><span>Node.js</span><span class="dot">&bull;</span><span>PostgreSQL</span><span class="dot">&bull;</span><span>Supabase</span><span class="dot">&bull;</span><span>Docker</span><span class="dot">&bull;</span><span>Claude</span><span class="dot">&bull;</span><span>OpenAI</span><span class="dot">&bull;</span>
+    </div>
   </div>
 
-  <footer>
-    <p>2026 &copy; Kimi Huhtala</p>
-  </footer>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <p class="label">Open to new roles &middot; Vantaa, Finland</p>
+      <h2 class="display" id="contact-h">Let's build<span class="sig">something.</span></h2>
+      <div class="contact__row">
+        <a class="bigbtn" href="mailto:kimi.huhtala@icloud.com">kimi.huhtala@icloud.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="ghostbtn" href="KimiHuhtala_CV.pdf">Download the CV</a>
+      </div>
+      <div class="foot"><span>&copy; 2026 Kimi Huhtala</span><span>Founder &amp; CEO, <a href="https://fhatal.com">FHATAL</a></span></div>
+    </div>
+  </section>
+</main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('still');
+  const forceMotion = location.search.includes('motion=1');
+  const run = window.gsap && (!reduced || forceMotion);
+
+
+  if (!run) {
+    root.classList.add('static');
+    return;
+  }
+  root.classList.add('motion');
+  gsap.registerPlugin(ScrollTrigger);
+  const desktop = matchMedia('(min-width: 901px)').matches;
+
+  // hero entrance
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.hero__kimi', { yPercent: 60, opacity: 0, duration: 1.4 })
+    .from('.hero__figure', { yPercent: 18, opacity: 0, duration: 1.4 }, '-=1.15')
+    .from('.hero__huhtala', { yPercent: 80, opacity: 0, duration: 1.3 }, '-=1.1')
+    .from('.hero__meta p, .hero__lead, .open', { y: 24, opacity: 0, duration: .9, stagger: .07 }, '-=.9')
+    .from('.nav', { y: -20, opacity: 0, duration: .8 }, '-=.8');
+
+  // hero on scroll: the name splits, the figure comes forward
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } })
+    .to('.hero__kimi', { xPercent: -28, ease: 'none' }, 0)
+    .to('.hero__huhtala', { xPercent: 22, ease: 'none' }, 0)
+    .to('.hero__figure', { scale: 1.12, yPercent: 6, ease: 'none' }, 0)
+    .to('.hero__meta, .hero__foot', { opacity: 0, ease: 'none' }, 0);
+
+  // reveals
+  gsap.utils.toArray('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+
+  // products: pinned horizontal travel on wide screens
+  if (desktop) {
+    const track = document.querySelector('.products__track');
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.products__pin', start: 'center center', end: () => '+=' + dist(), pin: true, scrub: .5, invalidateOnRefresh: true, anticipatePin: 1 } });
+  }
+
+  // contact title rises
+  gsap.from('.contact h2', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
+})();
+</script>
 </body>
-
 </html>
