@@ -6,3 +6,5 @@
 _archive/
 assets/
 .taste-skill/
+.DS_Store
+.claude/
