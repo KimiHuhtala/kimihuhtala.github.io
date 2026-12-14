@@ -24,6 +24,7 @@
   --acc: #ff5a1f; --acc-ink: #0b0b0c;
   --pad: clamp(20px, 4vw, 64px);
   --max: 1440px;
+  --hs: min(15.6vw, 28svh); /* surname size: also capped by height so the name never covers the hero text */
   --ease: cubic-bezier(.2,.7,.1,1);
 }
 * { box-sizing: border-box; }
@@ -64,8 +65,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 /* ---------- hero */
 .hero { position: relative; height: 100svh; min-height: 660px; overflow: hidden; isolation: isolate; }
 .hero__kimi, .hero__huhtala { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; will-change: transform; }
-.hero__kimi { top: calc(92px + 9svh); z-index: 0; font-size: 27vw; color: var(--ink); }
-.hero__huhtala { bottom: 4svh; z-index: 2; font-size: 15.6vw; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero__kimi { top: calc(92px + 9svh); z-index: 0; font-size: min(27vw, max(120px, calc((87svh - var(--hs) * .86 - 252px) / .76))); color: var(--ink); }
+.hero__huhtala { bottom: 4svh; z-index: 2; font-size: var(--hs); color: transparent; -webkit-text-stroke: 2px var(--ink); }
 .hero__figure { position: absolute; z-index: 1; left: 50%; bottom: 0; height: min(86svh, 940px); width: auto; max-width: none; transform: translateX(-50%); will-change: transform;
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); }
 .hero__glow { position: absolute; z-index: 0; left: 50%; bottom: -20svh; width: 70vw; height: 70svh; transform: translateX(-50%); border-radius: 50%;
@@ -74,9 +75,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .hero__meta p { margin: 0; font-size: 13px; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; }
 .hero__meta b { display: block; font-weight: 700; color: var(--ink); }
 .hero__meta span { color: var(--mute); }
-.hero__foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(4svh + 15.6vw * .86 + 24px); }
+.hero__foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(4svh + var(--hs) * .86 + 24px); }
 .hero__foot .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.hero__lead { max-width: 23ch; margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.hero__lead { margin: 0; white-space: nowrap; font-size: clamp(26px, 2.6vw, 42px); line-height: 1.08; letter-spacing: -.02em; font-weight: 600; }
 .hero__lead i { font-style: normal; color: var(--acc); }
 .open { display: grid; gap: 6px; justify-items: end; text-align: right; color: var(--ink); text-decoration: none; }
 .open__k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
@@ -97,7 +98,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
   .hero__foot .wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
   .open { justify-items: start; text-align: left; }
   .open__v { font-size: 18px; text-shadow: 0 2px 16px var(--bg); }
-  .hero__lead { font-size: 20px; text-shadow: 0 2px 16px var(--bg); }
+  .hero__lead { font-size: 30px; text-shadow: 0 2px 16px var(--bg); }
+  .hero__foot::before { content: ""; position: absolute; z-index: -1; inset: -90px calc(var(--pad) * -1) -60px; background: linear-gradient(transparent, rgba(11,11,12,.88) 42%, var(--bg)); pointer-events: none; }
 }
 
 /* ---------- numbers */
@@ -113,9 +115,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .job__badge:hover img { transform: rotate(0) scale(1.08); }
 .job__badge span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); line-height: 1.5; }
 .job__badge small { display: block; color: var(--mute); letter-spacing: .06em; }
-.job__did { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: start; font-size: 17px; line-height: 1.5; color: rgba(241,238,232,.85); }
+.job__did { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; font-size: 17px; line-height: 1.5; color: rgba(241,238,232,.85); }
+/* first point shares a baseline with the company name */
+@media (min-width: 901px) { .job__did { padding-top: calc(15.7px + .834 * clamp(28px, 3vw, 44px)); } }
 .job__did li { position: relative; padding-left: 26px; }
-.job__did li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1.5px; background: var(--acc); }
+.job__did li::before { content: ""; position: absolute; left: 0; top: 12px; width: 12px; height: 2px; background: var(--acc); }
 .facts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
 .facts h3 { margin: 0 0 16px; }
 .facts dl { margin: 0; border-top: 1px solid var(--line); }
@@ -128,7 +132,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .facts--langs dl div { grid-template-columns: 1fr auto; }
 .facts--langs dt { color: var(--ink); font-size: 17px; letter-spacing: 0; }
 @media (max-width: 900px) { .job, .facts { grid-template-columns: 1fr; } .job__did { font-size: 16px; } }
-@media (max-width: 640px) { #work-h { font-size: 12vw; } .facts dl div { grid-template-columns: 3.5em 1fr; gap: 4px 12px; } .facts .facts__tag { grid-column: 2; } .facts--langs dl div { grid-template-columns: 1fr auto; } .facts--langs .facts__tag { grid-column: auto; } }
+@media (max-width: 640px) { .head #work-h { font-size: 10.6vw; } .head #products-h { font-size: 12.5vw; } .facts dl div { grid-template-columns: 3.5em 1fr; gap: 4px 12px; } .facts .facts__tag { grid-column: 2; } .facts--langs dl div { grid-template-columns: 1fr auto; } .facts--langs .facts__tag { grid-column: auto; } }
 
 /* ---------- section heads */
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(40px, 6vw, 80px); }
@@ -148,7 +152,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .prod { width: min(560px, 78vw); flex: none; text-decoration: none; color: inherit; }
 .prod__shot { position: relative; aspect-ratio: 1200 / 560; border-radius: 18px; overflow: hidden; background: #ddd; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
 .prod__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s var(--ease); }
-.prod:hover .prod__shot img { transform: scale(1.04); }
+a.prod:hover .prod__shot img { transform: scale(1.04); }
 .prod__shot b { position: absolute; left: 16px; top: 16px; background: var(--paper-ink); color: var(--paper); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 100px; letter-spacing: .04em; }
 .prod__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 20px; }
 .prod h3 { margin: 0; font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
@@ -159,13 +163,23 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .prod__tags { margin-top: auto; }
 .prod__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .prod__tags span { font-size: 12px; font-weight: 600; border: 1px solid var(--paper-line); border-radius: 100px; padding: 5px 10px; }
-.prod--end { width: min(420px, 70vw); display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 40px; border-radius: 18px; background: var(--acc); color: var(--acc-ink); aspect-ratio: auto; }
-.prod--end strong { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(30px, 3vw, 44px); line-height: .9; letter-spacing: -.03em; }
+.prod--end { width: min(900px, 84vw); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border-radius: 18px; overflow: hidden; background: #e2ded4; color: var(--paper-ink); }
+.end__text { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 36px); }
+.end__text p { margin: 14px 0 20px; font-size: 17px; line-height: 1.45; }
+.end__text ul { list-style: none; margin: 0 0 20px; padding: 0; font-size: 15px; }
+.end__text li { padding: 9px 0; border-top: 1px solid var(--paper-line); }
+.end__text li:last-child { border-bottom: 1px solid var(--paper-line); }
+.end__text .label { margin-bottom: 14px; }
+.end__go { margin-top: auto; font-weight: 600; font-size: 15px; }
+.end__shot { position: relative; overflow: hidden; min-height: 220px; margin: clamp(24px, 2.4vw, 36px) 0 0; border-radius: 12px 0 0 0; }
+.end__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .7s var(--ease); }
+.prod--end:hover .end__shot img { transform: scale(1.03); }
+.prod--end strong { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(30px, 2.6vw, 38px); line-height: .9; letter-spacing: -.03em; }
 html.static .products__track, .products--stack .products__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; width: auto; max-width: var(--max); margin: 0 auto; transform: none !important; }
 html.static .prod, .products--stack .prod { width: auto; }
-html.static .prod--end, .products--stack .prod--end { width: auto; min-height: 100%; }
-@media (max-width: 1100px) { html.static .products__track, .products--stack .products__track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 900px) { .products__track, html.static .products__track { display: flex; flex-direction: column; width: auto; gap: 48px; } .prod, .prod--end { width: 100%; } .prod__row { flex-wrap: wrap; } .prod h3 { font-size: 28px; } }
+html.static .prod--end, .products--stack .prod--end { width: auto; min-height: 100%; grid-column: span 2; }
+@media (max-width: 1100px) { html.static .products__track, .products--stack .products__track { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.static .prod--end, .products--stack .prod--end { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .products__track, html.static .products__track { display: flex; flex-direction: column; width: auto; gap: 48px; } .prod, .prod--end { width: 100%; } .prod__row { flex-wrap: wrap; } .prod h3 { font-size: 28px; } html .prod.prod--end { grid-template-columns: 1fr; min-height: 0; } .end__shot { margin: 0 0 0 24px; } }
 
 /* ---------- leadership */
 .lead { padding: clamp(110px, 16vh, 180px) 0; }
@@ -233,7 +247,7 @@ html.motion .rv { opacity: 0; transform: translateY(40px); }
       <p><b>Vantaa</b><span>Finland</span></p>
     </div>
     <div class="hero__foot"><div class="wrap">
-      <p class="hero__lead">Can't find the right tool? <i style="white-space:nowrap">I build it.</i></p>
+      <p class="hero__lead">Bringing people's<br><i>ideas to life.</i></p>
       <a class="open" href="mailto:kimi.huhtala@icloud.com"><span class="open__k">Looking for my next team</span><span class="open__v">Let's talk <span aria-hidden="true">&rarr;</span></span></a>
     </div></div>
   </section>
@@ -247,7 +261,7 @@ html.motion .rv { opacity: 0; transform: translateY(40px); }
       <ol class="jobs">
         <li class="job job--now rv">
           <div><span class="job__when">Now</span><h3>FHATAL</h3><p class="job__role">Founder &amp; CEO, software house</p></div>
-          <ul class="job__did"><li>Company sites, web apps and custom systems for small and mid-sized companies</li><li>Maintenance, hosting, upgrades and integrations after launch</li><li>Five products of our own that we build and still run, from an ERP to a golf app</li></ul>
+          <ul class="job__did"><li>Company sites, web apps and custom systems for small and mid-sized companies</li><li>Maintenance, hosting, upgrades and integrations after launch</li><li>Our own products that we build and still run, from an EV charging map to mobile games</li></ul>
         </li>
         <li class="job rv">
           <div><span class="job__when">2025 to 2026</span><h3>DHL Supply Chain</h3><p class="job__role">Software developer, part-time projects</p>
@@ -283,22 +297,30 @@ html.motion .rv { opacity: 0; transform: translateY(40px); }
     <div class="wrap">
       <div class="head">
         <h2 class="display" id="products-h">Projects</h2>
-        <p>Projects I've worked on with FHATAL. Each one is live: open it and try it.</p>
+        <p>Projects I've worked on with FHATAL. All of them are live and open to try, except Fhatrix, our own intranet.</p>
       </div>
     </div>
     <div class="products__pin">
       <div class="products__track">
-        <a class="prod" href="https://fhatalerp.com"><div class="prod__shot"><img src="img/fhatrix.jpg" alt="Fhatrix ERP dashboard" width="1200" height="560" loading="lazy"><b>01</b></div>
-          <div class="prod__row"><h3>Fhatrix</h3><span class="prod__url">fhatalerp.com</span></div><p class="prod__lead">ERP built for industrial companies.</p><p class="prod__desc">CRM, HR, inventory and finance in one system, with real-time stock across locations and automatic reordering.</p><div class="prod__tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div></a>
-        <a class="prod" href="https://dossentia.com"><div class="prod__shot"><img src="img/dossentia.jpg" alt="Dossentia compliance platform" width="1200" height="560" loading="lazy"><b>02</b></div>
+        <a class="prod" href="https://lataamaan.fi"><div class="prod__shot"><img src="img/lataamaan.jpg" alt="Lataamaan map of charging stations in Tampere with prices" width="1200" height="560" loading="lazy"><b>01</b></div>
+          <div class="prod__row"><h3>Lataamaan</h3><span class="prod__url">lataamaan.fi</span></div><p class="prod__lead">Find the cheapest EV charging near you.</p><p class="prod__desc">Compares price, power and charging time for your own car at stations across Finland, and plans routes with charging stops. Mine from start to finish.</p><div class="prod__tags"><span>JavaScript</span><span>Leaflet</span><span>Open data</span></div></a>
+        <a class="prod" href="https://games.fhatal.com"><div class="prod__shot"><img src="img/games.jpg" alt="FHATAL Games website" width="1200" height="560" loading="lazy"><b>02</b></div>
+          <div class="prod__row"><h3>FHATAL Games</h3><span class="prod__url">games.fhatal.com</span></div><p class="prod__lead">Our own mobile games.</p><p class="prod__desc">Four out now on Google Play: TENSION, Drift Tycoon, Sauna Manor and Cat Army. Drift Tycoon is on the App Store too.</p><div class="prod__tags"><span>Unity</span><span>C#</span><span>Android</span><span>iOS</span></div></a>
+        <a class="prod" href="https://dossentia.com"><div class="prod__shot"><img src="img/dossentia.jpg" alt="Dossentia compliance platform" width="1200" height="560" loading="lazy"><b>03</b></div>
           <div class="prod__row"><h3>Dossentia</h3><span class="prod__url">dossentia.com</span></div><p class="prod__lead">The compliance platform built for the EU AI Act.</p><p class="prod__desc">Inventory your AI systems, generate the Annex IV technical documentation and register with the EU database, all in one place.</p><div class="prod__tags"><span>Next.js</span><span>AI</span><span>Compliance</span></div></a>
-        <a class="prod" href="https://scorch.golf"><div class="prod__shot"><img src="img/scorch.jpg" alt="Scorch Golf sign-in screen" width="1200" height="560" loading="lazy"><b>03</b></div>
+        <a class="prod" href="https://scorch.golf"><div class="prod__shot"><img src="img/scorch.jpg" alt="Scorch Golf sign-in screen" width="1200" height="560" loading="lazy"><b>04</b></div>
           <div class="prod__row"><h3>Scorch Golf</h3><span class="prod__url">scorch.golf</span></div><p class="prod__lead">Free golf scorecard for your phone.</p><p class="prod__desc">Par data for 142 Finnish courses and it works with no signal. On the web, Google Play and the App Store.</p><div class="prod__tags"><span>React</span><span>Supabase</span><span>PWA</span></div></a>
-        <a class="prod" href="https://wattrix.app"><div class="prod__shot"><img src="img/wattrix.jpg" alt="Wattrix energy calculator" width="1200" height="560" loading="lazy"><b>04</b></div>
+        <a class="prod" href="https://wattrix.app"><div class="prod__shot"><img src="img/wattrix.jpg" alt="Wattrix energy calculator" width="1200" height="560" loading="lazy"><b>05</b></div>
           <div class="prod__row"><h3>Wattrix</h3><span class="prod__url">wattrix.app</span></div><p class="prod__lead">See and cut your energy use.</p><p class="prod__desc">An EV calculator: trip planning, charging time, real range in today's weather and EV against fuel costs. Runs in the browser, no sign-up.</p><div class="prod__tags"><span>React</span><span>Data viz</span><span>Web</span></div></a>
-        <a class="prod" href="https://fhatalx.com"><div class="prod__shot"><img src="img/fhatalx.jpg" alt="FHATALX crypto analytics" width="1200" height="560" loading="lazy"><b>05</b></div>
+        <a class="prod" href="https://fhatalx.com"><div class="prod__shot"><img src="img/fhatalx.jpg" alt="FHATALX crypto analytics" width="1200" height="560" loading="lazy"><b>06</b></div>
           <div class="prod__row"><h3>FHATALX</h3><span class="prod__url">fhatalx.com</span></div><p class="prod__lead">Live crypto market data.</p><p class="prod__desc">Market snapshots, trending coins, news and rule-based watchlists, pulled from six live data feeds.</p><div class="prod__tags"><span>TypeScript</span><span>Next.js</span><span>APIs</span></div></a>
-        <a class="prod prod--end" href="https://fhatal.com"><span class="label" style="color:inherit;opacity:.7">And the company itself</span><strong>fhatal.com</strong><span>Websites and software for small and mid-sized companies. &rarr;</span></a>
+        <div class="prod"><div class="prod__shot"><img src="img/fhatrix.jpg" alt="Fhatrix intranet, My work view with sample project names" width="1200" height="560" loading="lazy"><b>07</b></div>
+          <div class="prod__row"><h3>Fhatrix</h3><span class="prod__url">Private</span></div><p class="prod__lead">The intranet we run FHATAL on.</p><p class="prod__desc">Projects, tickets, time tracking, roadmap and server status in one place. Built for our own team, so there is no public link.</p><div class="prod__tags"><span>Intranet</span><span>Projects</span><span>Time tracking</span></div></div>
+        <a class="prod prod--end" href="https://fhatal.com">
+          <div class="end__text"><span class="label">And the company itself</span><strong>fhatal.com</strong><p>Websites and software for small and mid&#8209;sized companies.</p>
+            <ul><li>Websites &amp; software</li><li>Maintenance &amp; hosting</li><li>Upgrades &amp; integrations</li><li>Design &amp; brand</li></ul>
+            <span class="end__go">Visit the site &rarr;</span></div>
+          <div class="end__shot"><img src="img/fhatal.jpg" alt="FHATAL home page" width="1200" height="750" loading="lazy"></div></a>
       </div>
     </div>
   </section>
